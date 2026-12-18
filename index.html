@@ -1253,7 +1253,7 @@
         <pre class="example js" title="Handling the PaymentRequestEvent">
       async function getPaymentResponseFromWindow() {
         return new Promise((resolve, reject) =&gt; {
-          self.addEventListener("message", listener = e =&gt; {
+          self.addEventListener("message", function listener(e) {
             self.removeEventListener("message", listener);
             if (!e.data || !e.data.methodName) {
               reject();
