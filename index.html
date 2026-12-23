@@ -898,20 +898,20 @@
               <ol>
                 <li>Set <var>inData</var> to the item under consideration.
                 </li>
-                <li>Set <var>commonMethods</var> to the set intersection of
-                <var>inData</var>.<a>supportedMethods</a> and
-                <var>registeredMethods</var>.
+                <li>Let <var>methodName</var> be
+                <var>inData</var>.{{PaymentMethodData/supportedMethods}}.
                 </li>
-                <li>If <var>commonMethods</var> is empty, skip the remaining
-                substeps and move on to the next item (if any).
+                <li>If <var>registeredMethods</var> does not contain
+                <var>methodName</var>, skip the remaining substeps and move on
+                to the next item (if any).
                 </li>
                 <li>Create a new <a>PaymentMethodData</a> object.
                 </li>
                 <li>Set <var>outData</var> to the newly created
                 <a>PaymentMethodData</a>.
                 </li>
-                <li>Set <var>outData</var>.<a>supportedMethods</a> to a list
-                containing the members of <var>commonMethods</var>.
+                <li>Set <var>outData</var>.{{PaymentMethodData/supportedMethods}}
+                to <var>methodName</var>.
                 </li>
                 <li>Set <var>outData</var>.data to a copy of
                 <var>inData</var>.data.
@@ -948,20 +948,21 @@
               <ol>
                 <li>Set <var>inModifier</var> to the item under consideration.
                 </li>
-                <li>Set <var>commonMethods</var> to the set intersection of
-                <var>inModifier</var>.<a>supportedMethods</a> and
-                <var>registeredMethods</var>.
+                <li>Let <var>methodName</var> be
+                <var>inModifier</var>.{{PaymentDetailsModifier/supportedMethods}}.
                 </li>
-                <li>If <var>commonMethods</var> is empty, skip the remaining
-                substeps and move on to the next item (if any).
+                <li>If <var>registeredMethods</var> does not contain
+                <var>methodName</var>, skip the remaining substeps and move on
+                to the next item (if any).
                 </li>
                 <li>Create a new <a>PaymentDetailsModifier</a> object.
                 </li>
                 <li>Set <var>outModifier</var> to the newly created
                 <a>PaymentDetailsModifier</a>.
                 </li>
-                <li>Set <var>outModifier</var>.<a>supportedMethods</a> to a
-                list containing the members of <var>commonMethods</var>.
+                <li>Set
+                <var>outModifier</var>.{{PaymentDetailsModifier/supportedMethods}}
+                to <var>methodName</var>.
                 </li>
                 <li>Set <var>outModifier</var>.<a>total</a> to a copy of <var>
                   inModifier</var>.<a>total</a>.
@@ -1525,7 +1526,8 @@ document.getElementById("form").addEventListener("submit", e =&gt; {
                 <ol>
                   <li>If <var>handlerResponse</var>.<a data-lt=
                   "PaymentHandlerResponse.methodName">methodName</a> is not
-                  present or not set to one of the values from
+                  present or does not match the <a>supportedMethods</a> member
+                  of any <a>PaymentMethodData</a> dictionary in
                   |event|.<a data-lt=
                   "PaymentRequestEvent.methodData">methodData</a>, run the <a>
                     payment app failure algorithm</a> with an
