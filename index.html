@@ -1599,8 +1599,8 @@ document.getElementById("form").addEventListener("submit", e =&gt; {
               <var>payerNameRequired</var>, <var>payerEmailRequired</var>, and
               <var>payerPhoneRequired</var> are true, respectively.):
                 <ol>
-                  <li>For each <var>member</var>in
-                  <var>handlerResponse</var>Let <var>serializeMember</var>be
+                  <li>For each <var>member</var> in
+                  <var>handlerResponse</var>, let <var>serializeMember</var> be
                   the result of <a data-cite=
                   "HTML#structuredserialize">StructuredSerialize</a>with <var>
                     handlerResponse</var>.<var>member</var>. Rethrow any
@@ -1614,8 +1614,8 @@ document.getElementById("form").addEventListener("submit", e =&gt; {
                 <ol>
                   <li>Deserialize serialized members:
                     <ol>
-                      <li>For each <var>serializeMember</var>let
-                      <var>member</var>be the result of <a data-cite=
+                      <li>For each <var>serializeMember</var>, let
+                      <var>member</var> be the result of <a data-cite=
                       "HTML#structureddeserialize">StructuredDeserialize</a>with
                       <var>serializeMember</var>. Rethrow any exceptions.
                       </li>
@@ -1681,7 +1681,7 @@ document.getElementById("form").addEventListener("submit", e =&gt; {
             <ol>
               <li>Decrement the |event|'s <a>pending promises count</a> by one.
               </li>
-              <li>Let <var>registration</var> be the <a>this</a>'s <a>relevant
+              <li>Let <var>registration</var> be <a>this</a>'s <a>relevant
               global object</a>'s associated <a>service worker</a>'s
               <a>containing service worker registration</a>.
               </li>
@@ -1946,7 +1946,7 @@ document.getElementById("form").addEventListener("submit", e =&gt; {
         </h2>
         <ul>
           <li>To mitigate the scenario where a hijacked payee site submits
-          fraudlent or malformed payment method data (or, for that matter,
+          fraudulent or malformed payment method data (or, for that matter,
           payment request data) to the payee's server, the payee's server
           should validate the data format and correlate the data with
           authoritative information on the server such as accepted payment
